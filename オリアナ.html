@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Untuk Teh Ori</title>
+<style>
+body{
+    background:#000;
+    color:#d3d3d3;
+    font-family: Verdana, monospace;
+    text-align:center;
+}
+textarea{
+    background:#000;
+    color:#d3d3d3;
+    border:none;
+    width:800px;
+    height:350px;
+    resize:none;
+}
+input{
+    width:400px;
+    padding:6px;
+    margin-top:15px;
+    background:#111;
+    color:#fff;
+    border:1px solid #444;
+}
+button{
+    padding:6px 12px;
+    background:#222;
+    color:#fff;
+    border:1px solid #555;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body onload="typeText()">
+
+<h2>Untuk Teh Ori</h2>
+
+<textarea id="screen" readonly></textarea>
+
+<script>
+var tl = [
+
+" ",
+" Teh Ori,",
+" ",
+" Mungkin ini terdengar aneh karena kita belum pernah bertemu langsung.",
+" Kamu seorang VTuber, dan aku hanya penonton di balik layar.",
+" Tapi aku tetap ingin jujur.",
+" ",
+" Aku merasa nyaman setiap nonton kamu.",
+" Cara kamu ngobrol dan ketawa bikin hariku lebih ringan.",
+" ",
+" Aku tahu batasnya.",
+" Aku cuma supporter.",
+" Aku tidak berharap hal yang tidak masuk akal.",
+" ",
+" Aku hanya ingin bilang kalau keberadaanmu berarti buatku, tapi ya begitulah ya.",
+" ",
+" Terima kasih untuk semuanya.",
+" ",
+" — Patrick"
+];
+
+var speed = 100;
+var index = 0;
+var text_pos = 0;
+var str_length = tl[0].length;
+var contents = "";
+var row;
+
+function typeText(){
+
+    contents = "";
+    row = Math.max(0, index - 20);
+
+    while(row < index)
+        contents += tl[row++] + "\n";
+
+    document.getElementById("screen").value =
+        contents + tl[index].substring(0, text_pos) + "|";
+
+    if(text_pos++ == str_length){
+        text_pos = 0;
+        index++;
+        if(index != tl.length){
+            str_length = tl[index].length;
+            setTimeout(typeText, 500);
+        }
+    } else {
+        setTimeout(typeText, speed);
+    }
+}
+</script>
+
+<br>
+
+<!-- Input link musik -->
+<<audio id="player" loop>
+    <source src="https://e.top4top.io/m_36978sqhh0.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const player = document.getElementById("player");
+
+document.addEventListener("click", function startMusic(){
+    player.play();
+    document.removeEventListener("click", startMusic);
+});
+</script>
+
+</body>
+</html>
